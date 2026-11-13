@@ -24,6 +24,7 @@ defmodule NeonPerceptron.MixProject do
       # EXLA builds its NIF inside its deps dir, so each target needs its own
       # deps dir or a firmware build clobbers the host's libexla.so
       deps_path: if(Mix.target() == :host, do: "deps", else: "deps_#{Mix.target()}"),
+      usage_rules: usage_rules(),
       releases: [{@app, release()}]
     ]
   end
@@ -39,6 +40,23 @@ defmodule NeonPerceptron.MixProject do
     [
       extra_applications: [:logger, :runtime_tools],
       mod: {NeonPerceptron.Application, []}
+    ]
+  end
+
+  # `mix usage_rules.sync` writes these into .claude/skills, which is gitignored
+  defp usage_rules do
+    [
+      file: "AGENTS.md",
+      skills: [
+        location: ".claude/skills",
+        build: [
+          "phoenix-framework": [
+            description:
+              "Load before changing or debugging anything in lib/neon_perceptron_web/: LiveViews, function components, HEEx templates, the router, controllers or PubSub broadcasts.",
+            usage_rules: [:phoenix]
+          ]
+        ]
+      ]
     ]
   end
 
