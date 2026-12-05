@@ -1,9 +1,10 @@
 ---
 id: TASK-23
 title: Port Brendan's Python bench_test to Elixir for flicker debugging
-status: In Progress
+status: Done
 assignee: []
-created_date: '2026-04-17 10:00'
+created_date: '2026-04-17T10:00:00Z'
+updated_date: '2026-12-05T12:14:55Z'
 labels:
   - hardware
   - debugging
@@ -134,6 +135,7 @@ iex> NeonPerceptron.PythonBench.stop()
 
 ## Implementation Notes
 
+<!-- SECTION:NOTES:BEGIN -->
 ### 2026-04-28 bench session (Pi 5, `nerves.local`)
 
 #### Deviations from the original spec
@@ -209,3 +211,6 @@ Once the working Python is in hand:
 2. Apply each difference one-at-a-time to PythonBench until the
    flicker disappears
 3. THEN draw the conclusion for AC #5
+
+Closed by audit 2026-12-05: PythonBench built and bench-run (AC #1-#4). AC #5's Python-versus-Elixir question is superseded by TASK-24, which found the Python comparisons weren't like-for-like and tests the XLAT-blanking explanation with camera measurements instead (f82216e dropped the FIFO-drain theory).
+<!-- SECTION:NOTES:END -->

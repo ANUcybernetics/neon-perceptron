@@ -1,9 +1,10 @@
 ---
 id: task-9
 title: add mnist training code for testing model size
-status: To Do
+status: Done
 assignee: []
-created_date: "2025-11-04 10:06"
+created_date: '2025-11-04T10:06:00Z'
+updated_date: '2026-12-05T12:14:48Z'
 labels: []
 dependencies: []
 ---
@@ -30,3 +31,9 @@ task...)
 
 You don't have to copy-paste the code from the perceptron apparatus repo
 exactly - slim it down to just what we need here.
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: MNIST model-size training added in 7db5455 (test/mnist_test.exs), moved to scripts/mnist_sweep.exs in ecb29a6.
+<!-- SECTION:NOTES:END -->

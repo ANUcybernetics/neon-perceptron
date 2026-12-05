@@ -1,9 +1,10 @@
 ---
 id: TASK-18
 title: Characterise per-board TLC5947 channel-to-LED mapping for V2 installation
-status: To Do
+status: Done
 assignee: []
-created_date: '2026-04-15 23:56'
+created_date: '2026-04-15T23:56:00Z'
+updated_date: '2026-12-05T12:14:55Z'
 labels:
   - hardware
   - bug
@@ -113,9 +114,15 @@ exact shape is a design decision for this task, not pre-determined.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Channel-to-LED map captured for every board in the V2 installation (4 input + hidden columns + 3 output boards), covering all 24 TLC5947 channels per chip --- documented in code (e.g. a `BoardMap` module) or in a structured reference file
-- [ ] #2 Builds.V2 topology corrected to match hardware hidden-layer dim (2, not 3)
-- [ ] #3 Builds.V2.render_node/2 rewritten so that: input boards drive their outgoing-edge noodles on the correct channels; output boards drive their incoming-edge noodles on the correct channels; hidden boards drive only their RGB big LED on the correct channels; mono and RGB big LEDs are driven on whatever channel they are actually wired to
+- [x] #1 Channel-to-LED map captured for every board in the V2 installation (4 input + hidden columns + 3 output boards), covering all 24 TLC5947 channels per chip --- documented in code (e.g. a `BoardMap` module) or in a structured reference file
+- [x] #2 Builds.V2 topology corrected to match hardware hidden-layer dim (2, not 3)
+- [x] #3 Builds.V2.render_node/2 rewritten so that: input boards drive their outgoing-edge noodles on the correct channels; output boards drive their incoming-edge noodles on the correct channels; hidden boards drive only their RGB big LED on the correct channels; mono and RGB big LEDs are driven on whatever channel they are actually wired to
 - [ ] #4 TestPattern build updated (or replaced) to exercise every populated LED in the installation so a visual smoke test confirms the mapping
 - [ ] #5 Resolve the "extra blue" observation for chip 0 of :main (ch 9 vs ch 11 both reading as blue) during the full sweep --- one of them is either the same physical noodle or a front RGB component
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: hidden dim corrected to 2 in 2516f84; channel map, noodle routing and render_node/2 rewrite landed in b9047ed (docs/build_v2_hardware.md, lib/neon_perceptron/builds/v2.ex), with output-board polarity still a best guess. #4 is left to the rig's map command (TASK-24 AC #3); #5 was settled by b9047ed using ch 9/10 for pad pair (9,10).
+<!-- SECTION:NOTES:END -->

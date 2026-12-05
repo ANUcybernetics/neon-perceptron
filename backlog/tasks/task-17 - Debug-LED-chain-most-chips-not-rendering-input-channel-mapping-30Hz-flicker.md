@@ -3,10 +3,10 @@ id: TASK-17
 title: >-
   Debug LED chain: most chips not rendering + input channel mapping + 30Hz
   flicker
-status: To Do
+status: Done
 assignee: []
-created_date: '2026-04-15 10:00'
-updated_date: '2026-04-15 05:57'
+created_date: '2026-04-15T10:00:00Z'
+updated_date: '2026-12-05T12:14:55Z'
 labels:
   - hardware
   - bug
@@ -135,15 +135,15 @@ Still present after the 25 MHz bump. Hypotheses to check after (1) and
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Build `NeonPerceptron.Diag` helpers (pause/resume Ticker; dark/light/light_all; chip_count) and `Chain.push_raw/2` to support all bench diagnostics
+- [x] #1 Build `NeonPerceptron.Diag` helpers (pause/resume Ticker; dark/light/light_all; chip_count) and `Chain.push_raw/2` to support all bench diagnostics
       identify which TLC5947 channel drives the monochrome big LED on each
       chip
-- [ ] #2 Identify root cause of chips 2--10 of `:main` not rendering under our code while Brendan reference script lights the full chain; apply fix so all 11 `:main` chips render correctly under TestPattern
+- [x] #2 Identify root cause of chips 2--10 of `:main` not rendering under our code while Brendan reference script lights the full chain; apply fix so all 11 `:main` chips render correctly under TestPattern
       or does each board use a different channel for its mono LED?
 - [ ] #3 Per-channel sweep across all 4 input chips (2 on SPI1, 2 on SPI0) driving channels 18--23 individually; record which channel(s) drive the mono big LED on each board
       input chip LEDs reliably light at non-zero activations, for whatever
       channel(s) the physical LED is wired to
-- [ ] #4 Update `Builds.V2.render_node/2` (or `Board.ex`) so input chip LEDs reliably light at non-zero activations regardless of which big-LED channel is wired
+- [x] #4 Update `Builds.V2.render_node/2` (or `Board.ex`) so input chip LEDs reliably light at non-zero activations regardless of which big-LED channel is wired
       and `{input, 3}`) to confirm they have the same wiring and are electrically
       healthy — rule out ribbon / power issues on the SPI0 input segment
 - [ ] #5 Decide on residual 30 Hz flicker: either further work lands (30 MHz SPI / render-on-change / timer cadence) to make it imperceptible, or it is documented as out-of-scope
@@ -152,3 +152,9 @@ Still present after the 25 MHz bump. Hypotheses to check after (1) and
       as out-of-scope if imperceptibility is not achievable without hardware
       changes
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: Diag helpers and Chain.push_raw/2 are in lib/neon_perceptron/diag.ex and chain.ex; the dark chips were wrong channel mapping plus 25 MHz signal loss, fixed in b9047ed (1 MHz, remapped V2). render_node/2 drives all of ch 18-23, so #4 holds whichever big-LED channel is wired; #3 was swept on :input_left chip 0 only, and #5 (flicker) moved to TASK-24.
+<!-- SECTION:NOTES:END -->

@@ -3,7 +3,8 @@ id: TASK-19
 title: Get SPI3 chain working on RPi 4 with manual XLAT
 status: To Do
 assignee: []
-created_date: '2026-04-16 04:08'
+created_date: '2026-04-16T04:08:00Z'
+updated_date: '2026-12-05T12:15:04Z'
 labels:
   - hardware
   - bug
@@ -42,3 +43,9 @@ Both :input_left (SPI0) and :main (SPI3) should blink with TestPattern. Then Dia
 - [ ] #2 :main chain responds to Diag.light and Diag.dark on SPI3
 - [ ] #3 TestPattern blinks on both chains simultaneously
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: the SPI3 premise was wrong; 2516f84 found :main is wired to SPI1 and moved it to spidev1.0 with manual XLAT on GPIO18, which TestPattern and V2 now use.
+<!-- SECTION:NOTES:END -->

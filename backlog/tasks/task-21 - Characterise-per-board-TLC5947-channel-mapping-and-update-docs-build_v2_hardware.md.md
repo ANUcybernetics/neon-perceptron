@@ -3,9 +3,10 @@ id: TASK-21
 title: >-
   Characterise per-board TLC5947 channel mapping and update
   docs/build_v2_hardware.md
-status: To Do
+status: Done
 assignee: []
-created_date: '2026-04-17 01:42'
+created_date: '2026-04-17T01:42:00Z'
+updated_date: '2026-12-05T12:14:55Z'
 labels:
   - hardware
 dependencies: []
@@ -41,3 +42,9 @@ For each role, pick one representative chip, sweep channels 0-23 with Diag.light
 - brendan-spi-test.py / test0.py in backlog/tasks/ (historical channel names: filament=17, BFLa=12, BFLb=13)
 - NeonPerceptron.Diag.light/4 for the bench sweep
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: per-role channel tables, routing and polarity defaults written in b9047ed (docs/build_v2_hardware.md), with Board.ex and V2.render_node/2 updated to match. Bench confirmation of output-board polarity remains, and is covered by TASK-24 AC #3 (neon-rig map).
+<!-- SECTION:NOTES:END -->

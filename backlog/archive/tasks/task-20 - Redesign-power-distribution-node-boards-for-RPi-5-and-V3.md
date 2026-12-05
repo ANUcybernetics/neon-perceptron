@@ -3,7 +3,8 @@ id: TASK-20
 title: Redesign power distribution / node boards for RPi 5 and V3
 status: To Do
 assignee: []
-created_date: '2026-04-16 04:09'
+created_date: '2026-04-16T04:09:00Z'
+updated_date: '2026-12-05T12:15:04Z'
 labels:
   - hardware
   - enhancement
@@ -42,3 +43,9 @@ This task is design/planning only. Physical board fabrication is a separate effo
 - [ ] #2 Node board schematic updated or new board designed for RPi 5 SPI compatibility
 - [ ] #3 Power distribution board schematic updated for V3 scale (43+ boards)
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: V3 design work never started and nothing in the repo has pursued it since April; its premise that the distribution board is a passive parallel breakout was contradicted by TASK-24's schematic trace. Reopen when V3 hardware design begins.
+<!-- SECTION:NOTES:END -->

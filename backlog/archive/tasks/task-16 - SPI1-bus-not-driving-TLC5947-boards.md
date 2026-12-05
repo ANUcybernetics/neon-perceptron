@@ -3,8 +3,8 @@ id: TASK-16
 title: SPI1 bus not driving TLC5947 boards
 status: To Do
 assignee: []
-created_date: '2026-04-10 04:25'
-updated_date: '2026-04-16 04:09'
+created_date: '2026-04-10T04:25:00Z'
+updated_date: '2026-12-05T12:15:04Z'
 labels:
   - bug
   - hardware
@@ -258,4 +258,6 @@ SPI1 (GPIO 20/21 for MOSI/SCLK) isn't even carried by the 32-pin connectors
 
 The "SPI1 not driving boards" symptom was never an SPI1 problem --- it was
 the wrong bus entirely. TASK-19 tracks getting SPI3 working properly.
+
+Archived by audit 2026-12-05: the five-column architecture it debugs is gone; the work moved to TASK-19 and then to the two-chain SPI0/SPI1 wiring with manual XLAT in 2516f84.
 <!-- SECTION:NOTES:END -->

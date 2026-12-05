@@ -3,22 +3,22 @@ id: TASK-12
 title: SPI and GPIO plan for mini XOR perceptron build
 status: To Do
 assignee: []
-created_date: "2026-03-26 21:57"
+created_date: '2026-03-26T21:57:00Z'
+updated_date: '2026-12-05T12:15:04Z'
 labels:
   - hardware
   - mini-perceptron
 dependencies: []
 references:
   - lib/neon_perceptron/display.ex
-  - "https://wiki.seeedstudio.com/reterminal-dm-hardware-guide/"
-  - "https://files.seeedstudio.com/wiki/reTerminalDM/reTerminalDM_datasheet.pdf"
+  - https://wiki.seeedstudio.com/reterminal-dm-hardware-guide/
+  - https://files.seeedstudio.com/wiki/reTerminalDM/reTerminalDM_datasheet.pdf
 priority: medium
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-
 ## Hardware plan for mini XOR perceptron (2×2 → 3 → 2)
 
 Plan for the SPI bus and GPIO allocation on the reTerminal DM for the mini
@@ -134,3 +134,9 @@ and `dtparam=audio=on`) to free the SPI1 GPIOs.
 - Device tree overlay source:
 https://github.com/Seeed-Studio/seeed-linux-dtoverlays
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: this five-column, reTerminal-DM-hosted plan was replaced by the stock Pi 4 LED driver (43c2bb7) running two daisy chains on SPI0 and SPI1 (381798d, 2516f84); docs/build_v2_hardware.md is now the hardware reference, and display.ex no longer exists.
+<!-- SECTION:NOTES:END -->

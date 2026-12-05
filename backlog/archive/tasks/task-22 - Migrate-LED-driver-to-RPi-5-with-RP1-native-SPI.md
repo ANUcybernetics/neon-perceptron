@@ -3,7 +3,8 @@ id: TASK-22
 title: Migrate LED driver to RPi 5 with RP1-native SPI
 status: To Do
 assignee: []
-created_date: '2026-04-17 03:00'
+created_date: '2026-04-17T03:00:00Z'
+updated_date: '2026-12-05T12:15:05Z'
 labels:
   - hardware
   - nerves
@@ -227,4 +228,6 @@ hacking:
 6. If chain-side investigation points at Pi-5-specific controller
    differences, dig into RP1 SPI1 driver internals / try a different
    custom overlay configuration.
+
+Archived by audit 2026-12-05: parked since 6993b9f (2026-04-17) with the :main anomaly unresolved; TASK-24 chose a Pi 4 for the rig and reframed the flicker as an XLAT-blanking question. The rpi5 target scaffold (config/rpi5/, mix.exs) stays in the code; reopen if the LED driver moves to Pi 5.
 <!-- SECTION:NOTES:END -->

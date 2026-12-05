@@ -1,10 +1,10 @@
 ---
 id: TASK-14
 title: Fork frio_rpi4 and update to OTP 28
-status: To Do
+status: Done
 assignee: []
-created_date: '2026-04-07 07:31'
-updated_date: '2026-04-08 07:16'
+created_date: '2026-04-07T07:31:00Z'
+updated_date: '2026-12-05T12:14:48Z'
 labels: []
 dependencies:
   - TASK-13
@@ -63,3 +63,9 @@ We switched to frio_rpi4 from kiosk_system_rpi4 because the reTerminal DM's DSI 
 - [x] #7 OTA firmware updates via mix upload work correctly
 - [x] #8 udevd starts before Weston (touchscreen works on boot)
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: all criteria were already checked; the forked system is the ANUcybernetics/reterminal_dm dep in mix.exs (87bec86, 12c31bc) and mise.toml pins OTP 28 / Elixir 1.19.
+<!-- SECTION:NOTES:END -->
