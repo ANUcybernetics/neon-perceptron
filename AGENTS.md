@@ -1,4 +1,4 @@
-# Neon Perceptron (Brainworms)
+# Neon Perceptron
 
 A Nerves-based Elixir project that combines neural network operation (via Axon)
 with hardware control of PWM-driven LED strips. Running on a reTerminal DM /
