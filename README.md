@@ -15,13 +15,18 @@ But the name is catchy, and the glowing wires do look like worms, so.
 
 ## Hardware
 
-**TODO** will update this list once it's built, but the planned BOM is
+The current build (V2) is a 4→2→3 network. It uses:
 
-- Raspberry Pi 4
-- Adafruit 12-bit PWM LED Driver
-- nOOdz LEDs
-- rotary encoder
-- seven-segment display
+- a Raspberry Pi 4B driving the LEDs over two SPI chains
+- 11 TLC5947 24-channel PWM LED driver boards, one per input and output node
+  and two per hidden node
+- big RGB LEDs on the nodes (and a mono white LED on each input board), with
+  [glowing worm](https://www.adafruit.com/product/5503) wires for the edges
+- a power distribution board
+
+The reTerminal DM (CM4 with a DSI touchscreen) runs the trainer and the kiosk
+UI. Wiring, chip order and channel maps are in
+[`docs/build_v2_hardware.md`](docs/build_v2_hardware.md).
 
 ## Software
 
