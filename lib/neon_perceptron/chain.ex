@@ -130,10 +130,8 @@ defmodule NeonPerceptron.Chain do
 
   @impl true
   def init(config) do
-    unless config[:pubsub_subscribe] == false do
-      if pubsub_available?() do
-        Phoenix.PubSub.subscribe(NeonPerceptron.PubSub, "network_state")
-      end
+    if config[:pubsub_subscribe] != false && pubsub_available?() do
+      Phoenix.PubSub.subscribe(NeonPerceptron.PubSub, "network_state")
     end
 
     switches =
