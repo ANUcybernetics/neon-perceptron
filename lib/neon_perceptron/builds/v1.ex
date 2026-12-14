@@ -164,8 +164,7 @@ defmodule NeonPerceptron.Builds.V1 do
 
   defp apply_replacements(list, replacements) do
     list
-    |> Enum.with_index()
-    |> Enum.map(fn {elem, idx} -> Map.get(replacements, idx, elem) end)
+    |> Enum.with_index(fn elem, idx -> Map.get(replacements, idx, elem) end)
   end
 
   defp replace_sublist(list, start_index, new_sublist) do

@@ -397,8 +397,7 @@ defmodule NeonPerceptronWeb.KioskLive do
         gy = ny - @grid_stride
 
         pattern
-        |> Enum.with_index()
-        |> Enum.map(fn {val, cell_idx} ->
+        |> Enum.with_index(fn val, cell_idx ->
           %{
             x: gx + rem(cell_idx, 2) * @grid_stride,
             y: gy + div(cell_idx, 2) * @grid_stride,
