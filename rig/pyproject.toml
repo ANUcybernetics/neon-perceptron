@@ -27,3 +27,6 @@ dev = ["pytest>=9.1.1", "pytest-xdist>=3.8.0", "ruff>=0.17.2"]
 [tool.pytest.ini_options]
 addopts = "-n auto"
 testpaths = ["tests"]
+
+[tool.uv]
+exclude-newer = "7 days"
