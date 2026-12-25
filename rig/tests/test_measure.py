@@ -45,10 +45,10 @@ def test_dropped_frames_are_counted_and_filled_in() -> None:
 
 def test_a_duplicated_frame_doesnt_cancel_a_dropped_one() -> None:
     times, values = series(0.0, 1.0, 0.0)
-    times = np.insert(np.delete(times, [20, 21]), 40, times[40] + 0.002)
-    values = np.interp(times, *series(0.0, 1.0, 0.0))
+    kept = np.delete(times, [20, 21])
+    seen = np.concatenate([kept[:40], [times[40] + 0.002], kept[40:]])
 
-    _, _, dropped = uniform(times, values)
+    _, _, dropped = uniform(seen, np.interp(seen, times, values))
 
     assert dropped == 2
 
