@@ -1,14 +1,13 @@
 # Build V2 hardware reference
 
-Physical hardware layout and TLC5947 channel mapping for the `Builds.V2`
-installation. Build logic lives in `lib/neon_perceptron/builds/v2.ex`; this
-document is the authoritative source for anything hardware-related so docstrings
-can stay concise.
+The boards and chains of the `Builds.V2` installation, and which TLC5947 channel
+drives which LED. The code that uses them is in
+`lib/neon_perceptron/builds/v2.ex`.
 
-**Status:** structurally complete (2026-04-17). Per-chip noodle polarity (which
-channel in each pad-pair is the blue vs red wire) is a best-guess on all chips
-except `:input_left` chip 0; TASK-21 covers bench-verifying the remaining ones
-with `Diag.noodles_all/3`.
+Which channel of a pad pair drives the blue wire, and which the red, has been
+checked at the bench only on `:input_left` chip 0. On the other chips it's a
+best guess, and [Per-chip noodle polarity](#per-chip-noodle-polarity) says how
+to check it.
 
 ## Network
 
@@ -23,11 +22,11 @@ with `Diag.noodles_all/3`.
 
 ## Orientation vocabulary
 
-Two senses of "front/back" exist and are deliberately kept separate:
+"Front" and "back" have two meanings here:
 
 - **Chip-local (`Board.ex`)**: `@front_*` = channels 18/19/20 pad triple on one
   PCB face; `@rear_*` = channels 21/22/23 pad triple on the opposite PCB face.
-  Pure silicon-level naming, independent of how the board is installed.
+  These names don't depend on how the board is installed.
 - **Installation-wide**: **upstream** = toward input (physically above),
   **downstream** = toward output (physically below). All chips are mounted with
   the same orientation, so ch 18–20 always faces upstream and ch 21–23 always
@@ -125,9 +124,9 @@ role.
 | Output                    | **RGB**                             | **RGB**                               | `(5,6)` + `(14,15)` |
 
 For rendering, `render_node/2` drives all 6 channels 18–23 with the same RGB
-triple for a given node --- unpopulated pads simply don't light anything, and
-matching the mono LED's three channels to the same brightness gives the right
-result whether the mono is wired to one channel or all three tied together.
+triple for a given node --- nothing lights at an unpopulated pad, and matching
+the mono LED's three channels to the same brightness gives the right result
+whether the mono is wired to one channel or all three tied together.
 
 ## Noodle routing
 
