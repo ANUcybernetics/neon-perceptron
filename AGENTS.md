@@ -21,8 +21,8 @@ Prefer the mise tasks in `mise.toml`:
 - `mise run firmware:ui` --- build reTerminal DM firmware
 - `mise run firmware:leds-bench` --- build stock rpi4 bench firmware
   (TestPattern)
-- `mise run upload:ui HOST=nerves-ui.local` --- OTA push to UI board
-- `mise run upload:leds-bench HOST=nerves-leds.local` --- OTA push to LED board
+- `HOST=nerves-ui.local mise run upload:ui` --- OTA push to UI board
+- `HOST=nerves-leds.local mise run upload:leds-bench` --- OTA push to LED board
 - `DEVICE=/dev/sdX mise run burn:leds-bench` --- first-time flash LED board's SD
   card
 
@@ -105,5 +105,5 @@ handle `{:touch, type, {x, y}}` messages in `handle_info/2`.
 
 Although this project is primarily designed to run on real hardware, there's a
 web-based Three.js-powered "Digital Twin" version which you can access at
-localhost:4000 after running `mix phx.server`. The main functionality is in
-`assets/js/hooks/digital_twin.js`.
+localhost:4000/digital-twin after running `mix phx.server`. The main
+functionality is in `assets/js/hooks/digital_twin.js`.

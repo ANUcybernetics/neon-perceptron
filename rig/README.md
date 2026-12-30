@@ -10,7 +10,7 @@ the weddle side; the Pi side is `NeonPerceptron.Lab`.
   session isn't a desktop login, so it also needs `sudo usermod -aG video ben`
   and a fresh login to open the camera.
 - The LED Pi is on wired Ethernet with firmware that includes
-  `NeonPerceptron.Lab` (`mise run upload:leds-bench HOST=nerves.local`), and
+  `NeonPerceptron.Lab` (`HOST=nerves.local mise run upload:leds-bench`), and
   `ssh nerves.local` works from weddle.
 - The webcam is fixed where it sees both chains, with the room dark or its light
   steady. Cover anything else that glows or changes in view, such as screens and
