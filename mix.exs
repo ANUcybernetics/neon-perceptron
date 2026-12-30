@@ -82,7 +82,8 @@ defmodule NeonPerceptron.MixProject do
       {:exla, "~> 1.0", targets: @exla_targets},
       {:scidata, "~> 0.1", only: :test},
       {:nx_image, "~> 0.2", only: :test},
-      {:lazy_html, ">= 0.1.0", only: :test},
+      # 0.1.14 needs fine 0.2, which EXLA 1.0 doesn't compile with
+      {:lazy_html, ">= 0.1.0 and < 0.1.14", only: :test},
 
       # Phoenix (web UI on host and kiosk on target)
       {:phoenix, "~> 1.7"},
